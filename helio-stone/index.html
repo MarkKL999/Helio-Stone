@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helio & Stone | Premium Solar & Battery Solutions</title>
+    <meta name="description" content="Custom-designed solar and battery systems for Austin homeowners. Clean installations, permits handled, monitoring included.">
+
+    <!-- Preload Critical Resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#0B1220',
+                        surface: 'rgba(255,255,255,0.04)',
+                        'surface-hover': 'rgba(255,255,255,0.08)',
+                        border: 'rgba(255,255,255,0.08)',
+                        gold: '#F6C453',
+                        'gold-hover': '#FFD700',
+                        cyan: '#34D3FF',
+                        'cyan-hover': '#5CDBFF',
+                        stone: '#E7E0D6',
+                        text: {
+                            primary: 'rgba(255,255,255,0.92)',
+                            muted: 'rgba(255,255,255,0.65)',
+                            subtle: 'rgba(255,255,255,0.45)',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Fraunces', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['IBM Plex Mono', 'monospace'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out infinite 3s',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-white">
+
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="page-transition"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress"></div>
+
+    <!-- Navigation -->
+    <header id="main-header" class="fixed w-full top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#" onclick="goToView('home'); return false;" class="flex items-center gap-3 z-50 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-gold to-cyan flex items-center justify-center shadow-lg shadow-gold/20 group-hover:shadow-gold/40 transition-all duration-300 group-hover:scale-110">
+                    <i class="fa-solid fa-sun text-background text-lg"></i>
+                </div>
+                <span class="font-serif text-2xl tracking-tight text-white group-hover:text-gold transition-colors duration-300">Helio <span class="font-sans font-light text-text-muted text-xl">& Stone</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-1 glass rounded-full px-2 py-1.5">
+                <button onclick="goToView('home')" class="nav-link px-5 py-2 text-sm font-medium text-text-muted hover:text-white transition-all rounded-full hover:bg-white/5" data-view="home">Home</button>
+                <button onclick="goToView('services')" class="nav-link px-5 py-2 text-sm font-medium text-text-muted hover:text-white transition-all rounded-full hover:bg-white/5" data-view="services">Services</button>
+                <button onclick="goToView('quote')" class="nav-link px-5 py-2 text-sm font-medium text-text-muted hover:text-white transition-all rounded-full hover:bg-white/5" data-view="quote">Get a Quote</button>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="hidden lg:flex items-center gap-6">
+                <a href="tel:5125550147" class="text-sm font-mono text-text-muted hover:text-gold transition-colors link-hover">(512) 555-0147</a>
+                <button onclick="goToView('quote')" class="btn-primary px-6 py-2.5 rounded-full text-sm">
+                    Get a Quote
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-white z-50 w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10 transition-colors">
+                <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-0 bg-[#0B1220]/98 backdrop-blur-xl z-40 translate-x-full flex flex-col justify-center items-center">
+        <nav class="flex flex-col gap-8 text-center">
+            <button onclick="closeMobileMenu(); goToView('home')" class="font-serif text-4xl text-white hover:text-gold transition-colors transform hover:scale-105 duration-300">Home</button>
+            <button onclick="closeMobileMenu(); goToView('services')" class="font-serif text-4xl text-white hover:text-gold transition-colors transform hover:scale-105 duration-300">Services</button>
+            <button onclick="closeMobileMenu(); goToView('quote')" class="font-serif text-4xl text-white hover:text-gold transition-colors transform hover:scale-105 duration-300">Get a Quote</button>
+        </nav>
+        <div class="mt-12 text-center text-text-muted">
+            <p class="font-mono text-sm mb-2">Austin, TX • Round Rock • Cedar Park</p>
+            <a href="tel:5125550147" class="font-mono text-gold text-lg hover:text-cyan transition-colors">(512) 555-0147</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative pt-20">
+
+        <!-- HOME VIEW -->
+        <div id="home-view" class="view-section active-view">
+
+            <!-- Hero Section -->
+            <section class="relative min-h-[90vh] flex items-center overflow-hidden">
+                <!-- Background Elements -->
+                <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
+                    <div class="absolute top-20 left-10 w-[500px] h-[500px] bg-gold/10 rounded-full blur-[120px] float-element"></div>
+                    <div class="absolute bottom-20 right-10 w-[600px] h-[600px] bg-cyan/10 rounded-full blur-[120px] float-element-delayed"></div>
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-r from-gold/5 to-cyan/5 rounded-full blur-[100px]"></div>
+                </div>
+
+                <div class="max-w-7xl mx-auto px-6 relative z-10 w-full py-20">
+                    <div class="grid lg:grid-cols-2 gap-16 items-center">
+                        <!-- Left Content -->
+                        <div class="space-y-8">
+                            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-xs font-bold tracking-widest text-cyan uppercase reveal-up">
+                                <span class="w-2 h-2 rounded-full bg-cyan animate-pulse"></span>
+                                Residential Solar + Battery in Austin, TX
+                            </div>
+
+                            <h1 class="font-serif text-5xl lg:text-7xl leading-[1.1] text-white tracking-tight reveal-up delay-100">
+                                Solar that looks as good as it <span class="gradient-text">performs.</span>
+                            </h1>
+
+                            <p class="text-lg text-text-muted leading-relaxed max-w-lg reveal-up delay-200">
+                                Custom-designed systems, clean installations, and monitoring you'll actually understand. From permits to power-on, we handle everything.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-4 pt-4 reveal-up delay-300">
+                                <button onclick="goToView('quote')" class="btn-primary px-8 py-4 rounded-full text-center group flex items-center justify-center gap-2">
+                                    Get Your Quote
+                                    <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                                </button>
+                                <button onclick="goToView('services')" class="btn-secondary px-8 py-4 rounded-full text-center flex items-center justify-center gap-2">
+                                    Explore Services
+                                    <i class="fa-solid fa-chevron-down"></i>
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap gap-8 pt-8 border-t border-white/10 reveal-up delay-300">
+                                <div class="flex items-center gap-3 text-sm font-mono text-text-subtle">
+                                    <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
+                                        <i class="fa-solid fa-check text-cyan text-xs"></i>
+                                    </div>
+                                    Fully Insured
+                                </div>
+                                <div class="flex items-center gap-3 text-sm font-mono text-text-subtle">
+                                    <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
+                                        <i class="fa-solid fa-file-signature text-cyan text-xs"></i>
+                                    </div>
+                                    Permits Handled
+                                </div>
+                                <div class="flex items-center gap-3 text-sm font-mono text-text-subtle">
+                                    <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">
+                                        <i class="fa-solid fa-shield-halved text-cyan text-xs"></i>
+                                    </div>
+                                    Workmanship Warranty
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Visual -->
+                        <div class="relative hidden lg:block reveal-up delay-200">
+                            <div class="absolute -inset-4 bg-gradient-to-r from-gold/20 to-cyan/20 rounded-3xl blur-2xl opacity-60"></div>
+                            <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl group">
+                                <div class="card-img-zoom aspect-[4/3] img-scroll-zoom">
+                                    <img src="1.jpg"
+                                         alt="Contemporary Austin home with low-profile black-on-black solar panels on a clean roofline"
+                                         class="w-full h-full object-cover"
+                                         loading="eager">
+                                </div>
+
+                                <!-- Process info bar -->
+                                <div class="process-bar">
+                                    <div class="process-bar__item">
+                                        <span class="process-bar__label">Process</span>
+                                        <span class="process-bar__value">Design <span class="process-bar__arrow">→</span> Permit <span class="process-bar__arrow">→</span> Install</span>
+                                    </div>
+                                    <div class="process-bar__item">
+                                        <span class="process-bar__label">System</span>
+                                        <span class="process-bar__value">Battery-ready</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Floating tags -->
+                            <div class="hero-tag -top-2 right-4 float-element">
+                                <span class="hero-tag__dot hero-tag__dot--gold"></span>
+                                <span class="hero-tag__text">Clean roofline</span>
+                            </div>
+                            <div class="hero-tag top-20 -left-3 float-element-delayed">
+                                <span class="hero-tag__dot hero-tag__dot--cyan"></span>
+                                <span class="hero-tag__text">Code-compliant</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Value Props -->
+            <section class="py-24 bg-surface/30 border-y border-white/5">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="text-center max-w-3xl mx-auto mb-16">
+                        <span class="text-xs font-bold tracking-widest text-gold uppercase mb-4 block reveal-up">Why Choose Us</span>
+                        <h2 class="font-serif text-4xl lg:text-5xl text-white mb-6 reveal-up delay-100">Craftsmanship meets technology</h2>
+                        <p class="text-text-muted text-lg reveal-up delay-200">We don't just install panels—we engineer complete energy solutions tailored to your home.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Card 1 -->
+                        <div class="card-premium rounded-2xl p-8 reveal-up">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-gold/20 to-gold/5 flex items-center justify-center mb-6 text-gold text-2xl border border-gold/20">
+                                <i class="fa-solid fa-pen-ruler"></i>
+                            </div>
+                            <h3 class="text-xl font-medium text-white mb-3">Design-first Approach</h3>
+                            <p class="text-text-muted leading-relaxed text-sm">We match panel layout to your rooflines and shading. No unsightly overhangs or conduit mess.</p>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="card-premium rounded-2xl p-8 reveal-up delay-100">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan/20 to-cyan/5 flex items-center justify-center mb-6 text-cyan text-2xl border border-cyan/20">
+                                <i class="fa-solid fa-file-contract"></i>
+                            </div>
+                            <h3 class="text-xl font-medium text-white mb-3">Permits Handled</h3>
+                            <p class="text-text-muted leading-relaxed text-sm">HOA, utility, permitting—managed end-to-end. We navigate Austin bureaucracy so you don't have to.</p>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="card-premium rounded-2xl p-8 reveal-up delay-200">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-stone/20 to-stone/5 flex items-center justify-center mb-6 text-stone text-2xl border border-stone/20">
+                                <i class="fa-solid fa-headset"></i>
+                            </div>
+                            <h3 class="text-xl font-medium text-white mb-3">Lifetime Support</h3>
+                            <p class="text-text-muted leading-relaxed text-sm">Clear dashboard + real humans when you need help. We don't disappear after installation.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Preview -->
+            <section class="py-24">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Solar -->
+                        <div class="service-card glass rounded-3xl overflow-hidden border border-white/10 group reveal-up">
+                            <div class="flex flex-col-reverse md:flex-row h-full">
+                                <div class="p-8 md:w-3/5 flex flex-col justify-center">
+                                    <h3 class="font-serif text-2xl text-white mb-4">Solar Panel Systems</h3>
+                                    <ul class="space-y-3 mb-6 text-sm text-text-muted">
+                                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i> High-efficiency Tier-1 modules</li>
+                                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i> Low-profile mounting hardware</li>
+                                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-gold mt-1"></i> 25-year production warranty</li>
+                                    </ul>
+                                    <button onclick="goToView('services')" class="text-cyan text-sm font-medium hover:text-white transition-colors inline-flex items-center gap-2 group/link">
+                                        Learn more <i class="fa-solid fa-arrow-right text-xs group-hover/link:translate-x-1 transition-transform"></i>
+                                    </button>
+                                </div>
+                                <div class="md:w-2/5 h-64 md:h-auto img-zoom img-scroll-zoom">
+                                    <img src="2.jpg"
+                                         alt="Sleek black-on-black solar array aligned to rooflines on a modern Austin home"
+                                         class="w-full h-full object-cover"
+                                         loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Battery -->
+                        <div class="service-card glass rounded-3xl overflow-hidden border border-white/10 group reveal-up delay-100">
+                            <div class="flex flex-col-reverse md:flex-row h-full">
+                                <div class="p-8 md:w-3/5 flex flex-col justify-center">
+                                    <h3 class="font-serif text-2xl text-white mb-4">Battery Backup</h3>
+                                    <ul class="space-y-3 mb-6 text-sm text-text-muted">
+                                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-cyan mt-1"></i> Seamless outage protection</li>
+                                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-cyan mt-1"></i> Load shifting capability</li>
+                                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-cyan mt-1"></i> App-based monitoring</li>
+                                    </ul>
+                                    <button onclick="goToView('services')" class="text-cyan text-sm font-medium hover:text-white transition-colors inline-flex items-center gap-2 group/link">
+                                        Learn more <i class="fa-solid fa-arrow-right text-xs group-hover/link:translate-x-1 transition-transform"></i>
+                                    </button>
+                                </div>
+                                <div class="md:w-2/5 h-64 md:h-auto img-zoom img-scroll-zoom">
+                                    <img src="3.jpg"
+                                         alt="Lithium-ion home battery system with clean wall-mounted installation and gateway"
+                                         class="w-full h-full object-cover"
+                                         loading="lazy">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Process -->
+            <section class="py-24 border-t border-white/5">
+                <div class="max-w-7xl mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="font-serif text-4xl text-white mb-4 reveal-up">A smooth process, start to finish</h2>
+                        <p class="text-text-muted reveal-up delay-100">Four steps to energy independence</p>
+                    </div>
+
+                    <div class="relative">
+                        <!-- Connection Line -->
+                        <div class="hidden lg:block absolute top-8 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+
+                        <div class="grid md:grid-cols-4 gap-8">
+                            <!-- Step 1 -->
+                            <div class="text-center reveal-up">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#0B1220] to-[#0B1220] border-2 border-gold/50 text-gold flex items-center justify-center font-mono font-bold mx-auto mb-6 relative z-10 text-lg shadow-lg shadow-gold/20">
+                                    1
+                                </div>
+                                <h4 class="text-white font-medium mb-2 text-lg">Consultation</h4>
+                                <p class="text-sm text-text-muted">Bill review, goal setting, and roof assessment.</p>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="text-center reveal-up delay-100">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#0B1220] to-[#0B1220] border-2 border-white/20 text-white flex items-center justify-center font-mono font-bold mx-auto mb-6 relative z-10 text-lg">
+                                    2
+                                </div>
+                                <h4 class="text-white font-medium mb-2 text-lg">Design & Proposal</h4>
+                                <p class="text-sm text-text-muted">Custom plan with realistic production estimates.</p>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="text-center reveal-up delay-200">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#0B1220] to-[#0B1220] border-2 border-white/20 text-white flex items-center justify-center font-mono font-bold mx-auto mb-6 relative z-10 text-lg">
+                                    3
+                                </div>
+                                <h4 class="text-white font-medium mb-2 text-lg">Permits</h4>
+                                <p class="text-sm text-text-muted">We handle all paperwork and utility coordination.</p>
+                            </div>
+
+                            <!-- Step 4 -->
+                            <div class="text-center reveal-up delay-300">
+                                <div class="w-16 h-16 rounded-full bg-gradient-to-br from-[#0B1220] to-[#0B1220] border-2 border-cyan/50 text-cyan flex items-center justify-center font-mono font-bold mx-auto mb-6 relative z-10 text-lg shadow-lg shadow-cyan/20">
+                                    4
+                                </div>
+                                <h4 class="text-white font-medium mb-2 text-lg">Install & Activate</h4>
+                                <p class="text-sm text-text-muted">Clean install, inspection, and monitoring setup.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="py-24 bg-surface/20">
+                <div class="max-w-7xl mx-auto px-6">
+                    <h2 class="font-serif text-4xl text-white mb-12 text-center reveal-up">Trusted by Austin homeowners</h2>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Review 1 -->
+                        <div class="glass rounded-2xl p-8 border border-white/5 hover:border-gold/20 transition-all duration-300 reveal-up">
+                            <div class="flex text-gold text-sm gap-1 mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-text-primary mb-6 leading-relaxed">"The conduit work is invisible from the street, exactly as promised. The team was communicative throughout."</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-gold/30 to-gold/10 flex items-center justify-center text-gold font-semibold text-sm">SM</div>
+                                <div class="text-xs font-mono text-text-subtle">Sarah M., Cedar Park</div>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="glass rounded-2xl p-8 border border-white/5 hover:border-gold/20 transition-all duration-300 reveal-up delay-100">
+                            <div class="flex text-gold text-sm gap-1 mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-text-primary mb-6 leading-relaxed">"Honest about the ROI. Didn't try to oversell me on batteries I didn't need. Very professional crew."</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan/30 to-cyan/10 flex items-center justify-center text-cyan font-semibold text-sm">DR</div>
+                                <div class="text-xs font-mono text-text-subtle">David R., Round Rock</div>
+                            </div>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="glass rounded-2xl p-8 border border-white/5 hover:border-gold/20 transition-all duration-300 reveal-up delay-200">
+                            <div class="flex text-gold text-sm gap-1 mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-text-primary mb-6 leading-relaxed">"System running for 6 months. App is great, and my bill is basically zero. Highly recommend."</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-stone/30 to-stone/10 flex items-center justify-center text-stone font-semibold text-sm">JE</div>
+                                <div class="text-xs font-mono text-text-subtle">James & Elena, Austin</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Final CTA -->
+            <section class="py-24">
+                <div class="max-w-4xl mx-auto px-6">
+                    <div class="relative glass rounded-3xl p-12 md:p-16 text-center overflow-hidden reveal-up">
+                        <div class="absolute top-0 right-0 w-96 h-96 bg-gold/20 blur-[120px] rounded-full"></div>
+                        <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan/20 blur-[120px] rounded-full"></div>
+
+                        <div class="relative z-10">
+                            <h2 class="font-serif text-4xl md:text-5xl text-white mb-4">Ready to design your system?</h2>
+                            <p class="text-text-muted mb-8 text-lg">Get a simple estimate and a clean plan. No pressure.</p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button onclick="goToView('quote')" class="btn-primary px-8 py-4 rounded-full font-semibold text-lg">
+                                    Get a Quote
+                                </button>
+                                <a href="tel:5125550147" class="btn-secondary px-8 py-4 rounded-full font-medium text-lg inline-flex items-center justify-center">
+                                    Call (512) 555-0147
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- SERVICES VIEW -->
+        <div id="services-view" class="view-section">
+
+            <!-- Hero -->
+            <section class="pt-12 pb-16 px-6 border-b border-white/5">
+                <div class="max-w-7xl mx-auto">
+                    <div class="grid md:grid-cols-2 gap-12 items-end">
+                        <div class="reveal-up">
+                            <h1 class="font-serif text-5xl md:text-6xl text-white mb-4">Services</h1>
+                            <p class="text-xl text-text-muted">Solar, battery, and monitoring—built as one integrated system.</p>
+                        </div>
+                        <div class="glass rounded-xl p-6 reveal-up delay-100">
+                            <div class="text-xs font-mono text-cyan uppercase mb-4 tracking-wider">Included in every project</div>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-gold"></i> Permit coordination</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-gold"></i> Monitoring setup</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-gold"></i> Electrical inspection</div>
+                                <div class="flex items-center gap-2"><i class="fa-solid fa-check text-gold"></i> Clean finish</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detailed Services -->
+            <div class="space-y-0">
+                <!-- Solar -->
+                <section class="py-24 px-6">
+                    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                        <div class="order-2 md:order-1 space-y-6 reveal-up">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-gold/20 to-gold/5 flex items-center justify-center text-gold text-3xl border border-gold/20">
+                                <i class="fa-solid fa-sun"></i>
+                            </div>
+                            <h2 class="font-serif text-4xl text-white">Solar Panel Systems</h2>
+                            <p class="text-text-muted leading-relaxed text-lg">We design systems that maximize production without compromising your home's aesthetic. High-efficiency black-on-black panels for a sleek, modern look.</p>
+
+                            <ul class="space-y-4 pt-4">
+                                <li class="flex gap-4 items-start">
+                                    <span class="w-2 h-2 rounded-full bg-gold mt-2 shrink-0 shadow-lg shadow-gold/50"></span>
+                                    <div>
+                                        <strong class="text-white block">Custom Roof Layout</strong>
+                                        <span class="text-text-subtle text-sm">Optimized for your specific roof geometry and shading patterns.</span>
+                                    </div>
+                                </li>
+                                <li class="flex gap-4 items-start">
+                                    <span class="w-2 h-2 rounded-full bg-gold mt-2 shrink-0 shadow-lg shadow-gold/50"></span>
+                                    <div>
+                                        <strong class="text-white block">Neat Conduit Routing</strong>
+                                        <span class="text-text-subtle text-sm">We hide cables in the attic whenever possible for clean aesthetics.</span>
+                                    </div>
+                                </li>
+                                <li class="flex gap-4 items-start">
+                                    <span class="w-2 h-2 rounded-full bg-gold mt-2 shrink-0 shadow-lg shadow-gold/50"></span>
+                                    <div>
+                                        <strong class="text-white block">Production Monitoring</strong>
+                                        <span class="text-text-subtle text-sm">Panel-level visibility into your system's output and health.</span>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <button onclick="goToView('quote')" class="mt-6 px-6 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 hover:border-gold/50 transition-all">
+                                Get Solar Quote
+                            </button>
+                        </div>
+                        <div class="order-1 md:order-2 rounded-2xl overflow-hidden h-[400px] border border-white/10 img-scroll-zoom reveal-right">
+                            <img src="4.jpg"
+                                 alt="Sleek black-on-black solar array aligned to rooflines on a modern Austin home"
+                                 class="w-full h-full object-cover"
+                                 loading="lazy">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Battery -->
+                <section class="py-24 px-6 bg-surface/10">
+                    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                        <div class="rounded-2xl overflow-hidden h-[400px] border border-white/10 img-scroll-zoom reveal-left">
+                            <img src="5.jpg"
+                                 alt="Lithium-ion home battery system with clean wall-mounted installation and gateway"
+                                 class="w-full h-full object-cover"
+                                 loading="lazy">
+                        </div>
+                        <div class="space-y-6 reveal-up">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan/20 to-cyan/5 flex items-center justify-center text-cyan text-3xl border border-cyan/20">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <h2 class="font-serif text-4xl text-white">Battery Backup</h2>
+                            <p class="text-text-muted leading-relaxed text-lg">Keep your essentials running during grid outages. Modern lithium-ion solutions that integrate seamlessly with your solar system.</p>
+
+                            <ul class="space-y-4 pt-4">
+                                <li class="flex gap-4 items-start">
+                                    <span class="w-2 h-2 rounded-full bg-cyan mt-2 shrink-0 shadow-lg shadow-cyan/50"></span>
+                                    <div>
+                                        <strong class="text-white block">Automatic Switchover</strong>
+                                        <span class="text-text-subtle text-sm">Power stays on even when the grid goes down. Seamless transition.</span>
+                                    </div>
+                                </li>
+                                <li class="flex gap-4 items-start">
+                                    <span class="w-2 h-2 rounded-full bg-cyan mt-2 shrink-0 shadow-lg shadow-cyan/50"></span>
+                                    <div>
+                                        <strong class="text-white block">Smart App Control</strong>
+                                        <span class="text-text-subtle text-sm">Control your reserve levels and monitor usage from your phone.</span>
+                                    </div>
+                                </li>
+                            </ul>
+
+                            <div class="flex gap-3 pt-4">
+                                <span class="px-3 py-1 glass rounded-md text-xs text-text-muted border border-white/5">Outage Protection</span>
+                                <span class="px-3 py-1 glass rounded-md text-xs text-text-muted border border-white/5">Time-of-Use</span>
+                                <span class="px-3 py-1 glass rounded-md text-xs text-text-muted border border-white/5">EV Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Monitoring -->
+                <section class="py-24 px-6">
+                    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                        <div class="order-2 md:order-1 space-y-6 reveal-up">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-stone/20 to-stone/5 flex items-center justify-center text-stone text-3xl border border-stone/20">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                            </div>
+                            <h2 class="font-serif text-4xl text-white">Monitoring & Support</h2>
+                            <p class="text-text-muted leading-relaxed text-lg">You own your data. Every system includes app-based monitoring so you can see your savings in real-time, with human support when you need it.</p>
+
+                            <ul class="space-y-4 pt-4">
+                                <li class="flex gap-4 items-start">
+                                    <span class="w-2 h-2 rounded-full bg-stone mt-2 shrink-0 shadow-lg shadow-stone/50"></span>
+                                    <div>
+                                        <strong class="text-white block">Simple Dashboard</strong>
+                                        <span class="text-text-subtle text-sm">Production, consumption, and battery status in one clean view.</span>
+                                    </div>
+                                </li>
+                                <li class="flex gap-4 items-start">
+                                    <span class="w-2 h-2 rounded-full bg-stone mt-2 shrink-0 shadow-lg shadow-stone/50"></span>
+                                    <div>
+                                        <strong class="text-white block">Real Human Support</strong>
+                                        <span class="text-text-subtle text-sm">Call us directly—not a 1-800 number—if you have questions.</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="order-1 md:order-2 rounded-2xl overflow-hidden h-[400px] border border-white/10 img-scroll-zoom reveal-right">
+                            <img src="6.jpg"
+                                 alt="App-based solar monitoring showing production, consumption, and battery status in a single clean view"
+                                 class="w-full h-full object-cover"
+                                 loading="lazy">
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Standards -->
+            <section class="py-20 px-6 bg-surface/5 border-t border-white/5">
+                <div class="max-w-7xl mx-auto">
+                    <h2 class="font-serif text-3xl text-white mb-12 text-center reveal-up">Built to a higher standard</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                        <div class="standards-card glass p-6 rounded-xl border border-white/5 cursor-pointer reveal-up">
+                            <div class="icon-wrapper text-cyan text-2xl">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                            </div>
+                            <h4 class="text-white font-medium text-sm">Code-compliant</h4>
+                            <p class="text-text-subtle text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Full NEC compliance guaranteed</p>
+                        </div>
+                        <div class="standards-card glass p-6 rounded-xl border border-white/5 cursor-pointer reveal-up delay-100">
+                            <div class="icon-wrapper text-gold text-2xl">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            </div>
+                            <h4 class="text-white font-medium text-sm">Clean cable management</h4>
+                            <p class="text-text-subtle text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Hidden conduit routing</p>
+                        </div>
+                        <div class="standards-card glass p-6 rounded-xl border border-white/5 cursor-pointer reveal-up delay-200">
+                            <div class="icon-wrapper text-stone text-2xl">
+                                <i class="fa-solid fa-house-chimney-window"></i>
+                            </div>
+                            <h4 class="text-white font-medium text-sm">Roof care & sealing</h4>
+                            <p class="text-text-subtle text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Leak-proof installation</p>
+                        </div>
+                        <div class="standards-card glass p-6 rounded-xl border border-white/5 cursor-pointer reveal-up">
+                            <div class="icon-wrapper text-cyan text-2xl">
+                                <i class="fa-solid fa-file-lines"></i>
+                            </div>
+                            <h4 class="text-white font-medium text-sm">Transparent documentation</h4>
+                            <p class="text-text-subtle text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Detailed project reports</p>
+                        </div>
+                        <div class="standards-card glass p-6 rounded-xl border border-white/5 cursor-pointer reveal-up delay-100">
+                            <div class="icon-wrapper text-gold text-2xl">
+                                <i class="fa-solid fa-stopwatch"></i>
+                            </div>
+                            <h4 class="text-white font-medium text-sm">On-time completion</h4>
+                            <p class="text-text-subtle text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Schedule commitment</p>
+                        </div>
+                        <div class="standards-card glass p-6 rounded-xl border border-white/5 cursor-pointer reveal-up delay-200">
+                            <div class="icon-wrapper text-stone text-2xl">
+                                <i class="fa-solid fa-handshake-angle"></i>
+                            </div>
+                            <h4 class="text-white font-medium text-sm">Clear handover</h4>
+                            <p class="text-text-subtle text-xs mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">Complete system training</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FAQ -->
+            <section class="py-24 px-6">
+                <div class="max-w-3xl mx-auto">
+                    <h2 class="font-serif text-3xl text-white mb-12 text-center reveal-up">Frequently Asked Questions</h2>
+
+                    <div class="space-y-4 reveal-up" id="faq-container">
+                        <div class="faq-item glass rounded-xl overflow-hidden">
+                            <button class="faq-question w-full flex justify-between items-center p-6 text-left" onclick="toggleFaq(this)">
+                                <span class="font-medium text-white pr-4">How long does installation take?</span>
+                                <i class="fa-solid fa-chevron-down text-text-muted faq-icon shrink-0"></i>
+                            </button>
+                            <div class="faq-content-wrapper">
+                                <div class="faq-content-inner">
+                                    <div class="faq-answer">
+                                        <p class="text-text-muted text-sm leading-relaxed">Physical installation usually takes 1-3 days. However, the entire process including permitting and utility approval typically takes 4-8 weeks depending on your jurisdiction.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item glass rounded-xl overflow-hidden">
+                            <button class="faq-question w-full flex justify-between items-center p-6 text-left" onclick="toggleFaq(this)">
+                                <span class="font-medium text-white pr-4">Do you handle permits?</span>
+                                <i class="fa-solid fa-chevron-down text-text-muted faq-icon shrink-0"></i>
+                            </button>
+                            <div class="faq-content-wrapper">
+                                <div class="faq-content-inner">
+                                    <div class="faq-answer">
+                                        <p class="text-text-muted text-sm leading-relaxed">Yes. We handle all HOA applications, city building permits, and utility interconnection agreements. You don't need to file anything yourself.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item glass rounded-xl overflow-hidden">
+                            <button class="faq-question w-full flex justify-between items-center p-6 text-left" onclick="toggleFaq(this)">
+                                <span class="font-medium text-white pr-4">Will solar work during an outage?</span>
+                                <i class="fa-solid fa-chevron-down text-text-muted faq-icon shrink-0"></i>
+                            </button>
+                            <div class="faq-content-wrapper">
+                                <div class="faq-content-inner">
+                                    <div class="faq-answer">
+                                        <p class="text-text-muted text-sm leading-relaxed">Only with a battery backup system. Standard grid-tied solar automatically shuts off during outages for safety. We can design a battery-backed system if outage protection is a priority.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item glass rounded-xl overflow-hidden">
+                            <button class="faq-question w-full flex justify-between items-center p-6 text-left" onclick="toggleFaq(this)">
+                                <span class="font-medium text-white pr-4">What warranties do you offer?</span>
+                                <i class="fa-solid fa-chevron-down text-text-muted faq-icon shrink-0"></i>
+                            </button>
+                            <div class="faq-content-wrapper">
+                                <div class="faq-content-inner">
+                                    <div class="faq-answer">
+                                        <p class="text-text-muted text-sm leading-relaxed">We offer a comprehensive workmanship warranty on our installation. Additionally, panels and inverters come with manufacturer warranties ranging from 10 to 25 years.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bottom CTA -->
+            <section class="py-8 bg-gold/10 border-t border-gold/20 text-center">
+                <span class="text-gold font-medium mr-4">Get a quote in under 2 minutes.</span>
+                <button onclick="goToView('quote')" class="underline text-white hover:text-cyan transition-colors">Start now →</button>
+            </section>
+        </div>
+
+        <!-- QUOTE VIEW -->
+        <div id="quote-view" class="view-section">
+            <section class="py-12 lg:py-24 px-6 min-h-[80vh]">
+                <div class="max-w-6xl mx-auto">
+                    <div class="text-center max-w-2xl mx-auto mb-16 reveal-up">
+                        <h1 class="font-serif text-4xl lg:text-5xl text-white mb-4">Get a Quote</h1>
+                        <p class="text-text-muted text-lg">Tell us about your home. We'll analyze your roof remotely and reach out with next steps.</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-12">
+                        <!-- Form -->
+                        <div class="lg:col-span-7 reveal-up">
+                            <form id="quote-form" onsubmit="handleQuoteSubmit(event)" class="glass rounded-2xl p-8 border border-white/10 space-y-6">
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label class="text-xs tracking-widest text-text-subtle uppercase font-semibold">Full Name</label>
+                                        <input type="text" required class="form-input w-full rounded-lg px-4 py-3 text-white placeholder-white/20" placeholder="Jane Doe">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="text-xs tracking-widest text-text-subtle uppercase font-semibold">Email</label>
+                                        <input type="email" required class="form-input w-full rounded-lg px-4 py-3 text-white placeholder-white/20" placeholder="jane@example.com">
+                                    </div>
+                                </div>
+
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div class="space-y-2">
+                                        <label class="text-xs tracking-widest text-text-subtle uppercase font-semibold">Phone</label>
+                                        <input type="tel" class="form-input w-full rounded-lg px-4 py-3 text-white placeholder-white/20" placeholder="(512) 555-0123">
+                                    </div>
+                                    <div class="space-y-2">
+                                        <label class="text-xs tracking-widest text-text-subtle uppercase font-semibold">ZIP Code</label>
+                                        <input type="text" required class="form-input w-full rounded-lg px-4 py-3 text-white placeholder-white/20" placeholder="78701">
+                                    </div>
+                                </div>
+
+                                <div class="space-y-3">
+                                    <label class="text-xs tracking-widest text-text-subtle uppercase font-semibold">Interested In</label>
+                                    <div class="grid grid-cols-3 gap-3">
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="interest" value="solar" class="peer sr-only" checked>
+                                            <div class="text-center py-3 border border-white/10 rounded-lg text-sm text-text-muted peer-checked:bg-gold peer-checked:text-background peer-checked:border-gold hover:bg-white/5 transition-all">Solar</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="interest" value="battery" class="peer sr-only">
+                                            <div class="text-center py-3 border border-white/10 rounded-lg text-sm text-text-muted peer-checked:bg-gold peer-checked:text-background peer-checked:border-gold hover:bg-white/5 transition-all">Battery</div>
+                                        </label>
+                                        <label class="cursor-pointer">
+                                            <input type="radio" name="interest" value="both" class="peer sr-only">
+                                            <div class="text-center py-3 border border-white/10 rounded-lg text-sm text-text-muted peer-checked:bg-gold peer-checked:text-background peer-checked:border-gold hover:bg-white/5 transition-all">Both</div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label class="text-xs tracking-widest text-text-subtle uppercase font-semibold">Timeline</label>
+                                    <select class="form-input w-full rounded-lg px-4 py-3 text-white appearance-none cursor-pointer" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 fill=%22none%22 viewBox=%220 0 24 24%22 stroke=%22white%22 opacity=%220.5%22%3E%3Cpath stroke-linecap=%22round%22 stroke-linejoin=%22round%22 stroke-width=%222%22 d=%22M19 9l-7 7-7-7%22/%3E%3C/svg%3E'); background-repeat: no-repeat; background-position: right 1rem center; background-size: 1rem;">
+                                        <option value="asap" class="bg-[#0B1220]">ASAP</option>
+                                        <option value="1-3months" class="bg-[#0B1220]">1-3 Months</option>
+                                        <option value="exploring" class="bg-[#0B1220]" selected>Just exploring</option>
+                                    </select>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <label class="text-xs tracking-widest text-text-subtle uppercase font-semibold">Notes</label>
+                                    <textarea rows="3" class="form-input w-full rounded-lg px-4 py-3 text-white placeholder-white/20 resize-none" placeholder="Anything specific about your roof or energy usage?"></textarea>
+                                </div>
+
+                                <div class="flex items-center gap-3">
+                                    <input type="checkbox" id="bill-share" class="w-4 h-4 rounded border-white/20 bg-white/5 text-gold focus:ring-gold/50">
+                                    <label for="bill-share" class="text-sm text-text-muted cursor-pointer hover:text-white transition-colors">I can share my last electric bill if helpful.</label>
+                                </div>
+
+                                <button type="submit" id="submit-btn" class="w-full btn-primary py-4 rounded-lg font-bold text-lg relative overflow-hidden group">
+                                    <span id="btn-text" class="relative z-10 flex items-center justify-center gap-2">
+                                        Submit Request <i class="fa-solid fa-paper-plane group-hover:translate-x-1 transition-transform"></i>
+                                    </span>
+                                    <span id="btn-loading" class="hidden absolute inset-0 flex items-center justify-center bg-gold">
+                                        <i class="fa-solid fa-circle-notch fa-spin text-xl text-background"></i>
+                                    </span>
+                                </button>
+
+                                <div id="success-message" class="hidden p-4 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm text-center">
+                                    <i class="fa-solid fa-check-circle mr-2"></i> Thanks! We'll reach out within 1 business day.
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Sidebar Info -->
+                        <div class="lg:col-span-5 space-y-6 reveal-up delay-100">
+                            <!-- Process -->
+                            <div class="glass rounded-2xl p-8 border border-white/5">
+                                <h3 class="text-white font-medium mb-6">What happens next?</h3>
+                                <div class="space-y-6">
+                                    <div class="flex gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-cyan font-mono text-sm">1</div>
+                                        <div>
+                                            <strong class="text-white block text-sm">We confirm details</strong>
+                                            <span class="text-text-muted text-xs">We'll verify your roof suitability via satellite imagery.</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-cyan font-mono text-sm">2</div>
+                                        <div>
+                                            <strong class="text-white block text-sm">We propose a direction</strong>
+                                            <span class="text-text-muted text-xs">Preliminary system size and investment estimate.</span>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-4">
+                                        <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-cyan font-mono text-sm">3</div>
+                                        <div>
+                                            <strong class="text-white block text-sm">Site evaluation</strong>
+                                            <span class="text-text-muted text-xs">If it looks good, we schedule an in-person assessment.</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Cards -->
+                            <div class="space-y-4">
+                                <div class="glass p-6 rounded-xl border border-white/5">
+                                    <div class="text-xs text-text-subtle uppercase tracking-wider mb-2">Contact</div>
+                                    <div class="text-white font-mono text-sm mb-1">hello@helioandstone.com</div>
+                                    <div class="text-white font-mono text-sm">(512) 555-0147</div>
+                                </div>
+
+                                <div class="glass p-6 rounded-xl border border-white/5">
+                                    <div class="text-xs text-text-subtle uppercase tracking-wider mb-3">Service Area</div>
+                                    <div class="h-32 w-full rounded-lg bg-white/5 mb-3 relative overflow-hidden flex items-center justify-center">
+                                        <svg viewBox="0 0 200 100" class="w-full h-full opacity-30">
+                                            <circle cx="100" cy="50" r="30" fill="none" stroke="white" stroke-width="0.5"/>
+                                            <circle cx="100" cy="50" r="20" fill="none" stroke="#F6C453" stroke-width="0.5"/>
+                                            <text x="100" y="55" fill="white" font-size="8" text-anchor="middle" font-family="sans-serif">Austin</text>
+                                        </svg>
+                                    </div>
+                                    <div class="text-xs text-text-muted">Austin, Round Rock, Cedar Park, Pflugerville, Lakeway</div>
+                                </div>
+
+                                <div class="flex items-center gap-2 text-xs text-text-subtle">
+                                    <i class="fa-solid fa-lock text-white/30"></i> We never sell your information.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-[#0B1220] pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4 cursor-pointer group" onclick="goToView('home')">
+                        <div class="w-6 h-6 rounded-full bg-gradient-to-tr from-gold to-cyan group-hover:scale-110 transition-transform"></div>
+                        <span class="font-serif text-xl text-white">Helio <span class="font-sans font-light text-text-muted">& Stone</span></span>
+                    </div>
+                    <p class="text-text-muted text-sm max-w-sm leading-relaxed mb-6">
+                        Premium residential solar and battery solutions for Austin homeowners who care about craftsmanship and long-term performance.
+                    </p>
+                    <div class="flex gap-3">
+                        <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full glass flex items-center justify-center text-text-muted hover:text-white hover:border-gold/50 transition-all duration-300">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full glass flex items-center justify-center text-text-muted hover:text-white hover:border-cyan/50 transition-all duration-300">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-medium mb-4 text-sm">Company</h5>
+                    <ul class="space-y-2 text-sm text-text-muted">
+                        <li><button onclick="goToView('home')" class="hover:text-gold transition-colors text-left">Home</button></li>
+                        <li><button onclick="goToView('services')" class="hover:text-gold transition-colors text-left">Services</button></li>
+                        <li><button onclick="goToView('quote')" class="hover:text-gold transition-colors text-left">Get a Quote</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-medium mb-4 text-sm">Connect</h5>
+                    <ul class="space-y-2 text-sm text-text-muted">
+                        <li><a href="mailto:hello@helioandstone.com" class="hover:text-gold transition-colors">hello@helioandstone.com</a></li>
+                        <li><a href="tel:5125550147" class="hover:text-gold transition-colors">(512) 555-0147</a></li>
+                        <li class="pt-2 text-xs">Austin, TX</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-text-subtle">
+                <div>&copy; 2026 Helio & Stone. All rights reserved.</div>
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                    All systems operational
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
